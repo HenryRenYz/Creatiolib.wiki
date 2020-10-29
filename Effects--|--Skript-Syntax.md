@@ -31,8 +31,10 @@ The arguments are exactly the same as World Particle, except for the additional 
 ```
 Send a PlayServerWorldParticles packet to players, this is different from Player Particle, see below.
 
-World and Player Particle command generate particle using methods privides by Bukkit API, Packet Particle generate particle by sending packet to players directly, which gives you more options, especially when it comes to REDSTONE(dust) particle.
+World and Player Particle command generate particle using methods provide by Bukkit API, Packet Particle generate particle by sending packets to players directly, which gives you more options, especially when it comes to REDSTONE(dust) particle.
 
-> In Bukkit API, the color of REDSTONE particle is defined using Color(Bukkit Color), which contains three value from 0 to 255, represents R, G and B, correspond to vanilla /particle command, is something like `/particle dust 0~1 0~1 0~1 1 ~ ~ ~`, the RGB value was compressed to between 0 to 1, and here's the point where /particle command allows you to set R, G, B to a number greater than 1 or smaller than 0, gives you a wierd color(For example `/particle dust -0.01 -0.01 -0.01 1 ~ ~ ~` gives you extremely white particle), thus you can make particle effects pretty unique, since this technique is barely used in Minecraft server before.
+> In Bukkit API, the color of REDSTONE particle is defined using Color(Bukkit Color), which contains three value from 0 to 255, represents R, G, B, corresponding to vanilla /particle command, is something like `/particle dust 0~1 0~1 0~1 1 ~ ~ ~`, the RGB value was compressed to between 0 to 1, and here's the point where /particle command allows you to set R, G, B to a number greater than 1 or smaller than 0, gives you a weird color(For example `/particle dust -0.01 -0.01 -0.01 1 ~ ~ ~` gives you extremely white particle), thus you can make particle effects pretty unique as this technique is barely used in Minecraft server before.
 
-The arguments are basically the same as two syntax above, except for the REDSTONE particle:
+The arguments are basically the same as the two syntaxes above, except for the REDSTONE particle:
+
+Set the name of particle to the format like `REDSTONE,1,1,1,1` but not to input Bukkit Color to the data object. These 4 values represent `R, G, B, and Size`.
